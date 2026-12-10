@@ -375,10 +375,11 @@
       .brands h3 em{ font-family:inherit; font-style:normal; font-weight:800; color:var(--gold-light); letter-spacing:-.01em; }
       .brands h3::after{ content:""; display:block; width:92px; height:2px; margin-top:12px; border-radius:99px; background:linear-gradient(90deg, var(--gold), rgba(217,166,46,0)); }
       .brands p{ color:var(--muted); font-size:var(--fs-base); margin:8px 0 0; }
-      .brand-grid{ display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
-      .brand-name{ font-weight:700; font-size:var(--fs-sm); border:1px solid var(--line); border-radius:var(--radius-sm); padding:10px 16px; background:var(--bg2); transition:transform .3s var(--ease-spring), border-color .25s; cursor:default; }
+      .brand-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:20px; }
+      .brand-name{ font-family:inherit; font-weight:700; font-size:var(--fs-sm); color:var(--ink); text-align:center; border:1px solid var(--line); border-radius:var(--radius-sm); padding:10px 16px; background:var(--bg2); transition:transform .3s var(--ease-spring), border-color .25s, background .25s; cursor:pointer; }
       .brand-name:hover{ transform:translateY(-2px) scale(1.03); border-color:var(--gold); }
-      .brand-name.featured{ font-size:var(--fs-md); font-weight:800; color:var(--gold-light); border:1px solid var(--gold); background:linear-gradient(135deg, rgba(217,166,46,.16), rgba(217,166,46,.05)), var(--bg2); padding:13px 22px; box-shadow:0 8px 22px rgba(0,0,0,.28), inset 0 0 0 1px rgba(240,199,94,.12); }
+      .brand-name:active{ transform:scale(.97); }
+      .brand-name.featured{ display:flex; align-items:center; justify-content:center; min-height:68px; font-size:var(--fs-md); font-weight:800; line-height:1.3; text-wrap:balance; color:var(--gold-light); border:1px solid var(--gold); background:linear-gradient(135deg, rgba(217,166,46,.16), rgba(217,166,46,.05)), var(--bg2); padding:14px; box-shadow:0 8px 22px rgba(0,0,0,.28), inset 0 0 0 1px rgba(240,199,94,.12); }
       .brand-name.featured:hover{ border-color:var(--gold-light); background:linear-gradient(135deg, rgba(217,166,46,.24), rgba(217,166,46,.08)), var(--bg2); }
       .process{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px; }
       .step{ background:var(--bg2); border:1px solid var(--line); border-radius:var(--radius); padding:22px; transition:transform .35s var(--ease-spring), border-color .25s; }
@@ -555,11 +556,10 @@
         .svc-row:hover{ transform:translateX(6px); box-shadow:-14px 0 28px -18px rgba(217,166,46,.45); }
         .svc-row p{ font-size:var(--fs-base); }
 
-        /* Brands — the three names become a proper logo wall on PC */
+        /* Brands — the four names become a proper logo wall on PC */
         .brands{ padding:44px 48px; }
-        .brand-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-        .brand-name.featured{ display:flex; align-items:center; justify-content:center; text-align:center;
-          min-height:96px; padding:20px 18px; font-size:1.3rem; border-radius:var(--radius); }
+        .brand-grid{ grid-template-columns:repeat(4,1fr); gap:14px; }
+        .brand-name.featured{ min-height:96px; padding:20px 16px; font-size:1.25rem; border-radius:var(--radius); }
 
         /* Google search pill — wider, calmer float on PC */
         .gsearch{ width:min(640px,100%); }
@@ -831,13 +831,8 @@
           <div class="subfolder-grid" id="prSubfolders" hidden>
             <button class="folder-card portrait bubble-host" id="skinoFolderCard" type="button" data-name="Skino">
               <img src="assets/img003.jpg" alt="Two hands holding the SkinO Ultimate Glow Vitamin E Body Lotion and the SkinO Tea Tree Soothing Shower Gel together" loading="lazy" />
-              <span class="folder-count">4 photos</span>
-              <span class="folder-info"><b>Skino</b><span>PR feature — product photos</span></span>
-            </button>
-            <button class="folder-card portrait bubble-host" id="skino2FolderCard" type="button" data-name="Skino Part 2" style="aspect-ratio:1290/2256">
-              <img src="assets/img013.jpg" alt="Skino Part 2 review poster — the SkinO Deep Ocean Mineral Shower Gel and Argan Oil bottles under the words The 2-Week Test Skincare Review" loading="lazy" />
-              <span class="folder-count">5 photos</span>
-              <span class="folder-info"><b>Skino Part 2</b><span>PR feature — Deep Ocean &amp; Argan Oil</span></span>
+              <span class="folder-count">9 photos</span>
+              <span class="folder-info"><b>Skino</b><span>PR 1 &amp; PR 2</span></span>
             </button>
             <button class="folder-card portrait bubble-host" id="ebyFolderCard" type="button" data-name="Earth Beauty & You" style="aspect-ratio:1290/2210">
               <img src="assets/img014.jpg" alt="A hand holding the navy Earth Beauty & You shopping bag under the words The Unboxing" loading="lazy" />
@@ -850,66 +845,84 @@
               <span class="folder-info"><b>Lunettes Eyewear</b><span>PR feature — sunglasses &amp; eyewear</span></span>
             </button>
           </div>
+          <div class="subfolder-view" id="skinoGroupView" hidden>
+            <div class="folder-head">
+              <button class="folder-back bubble-host" id="skinoGroupBack" type="button">← Back to PR</button>
+              <div class="folder-head-txt"><h3>Skino</h3><span>9 photos · PR 1 &amp; PR 2</span></div>
+            </div>
+            <div class="subfolder-grid" id="skinoSubfolders">
+              <button class="folder-card portrait bubble-host" id="skinoPart1Card" type="button" data-name="Skino PR 1">
+                <img src="assets/img003.jpg" alt="Two hands holding the SkinO Ultimate Glow Vitamin E Body Lotion and the SkinO Tea Tree Soothing Shower Gel together" loading="lazy" />
+                <span class="folder-count">4 photos</span>
+                <span class="folder-info"><b>Skino PR 1</b><span>PR feature — product photos</span></span>
+              </button>
+              <button class="folder-card portrait bubble-host" id="skinoPart2Card" type="button" data-name="Skino PR 2" style="aspect-ratio:1290/2256">
+                <img src="assets/img013.jpg" alt="Skino PR 2 review poster — the SkinO Deep Ocean Mineral Shower Gel and Argan Oil bottles under the words The 2-Week Test Skincare Review" loading="lazy" />
+                <span class="folder-count">5 photos</span>
+                <span class="folder-info"><b>Skino PR 2</b><span>PR feature — Deep Ocean &amp; Argan Oil</span></span>
+              </button>
+            </div>
+          </div>
           <div class="subfolder-view" id="skinoView" hidden>
             <div class="folder-head">
-              <button class="folder-back bubble-host" id="skinoBack" type="button">← Back to PR</button>
-              <div class="folder-head-txt"><h3>Skino</h3><span>4 photos</span></div>
+              <button class="folder-back bubble-host" id="skinoBack" type="button">← Back to Skino</button>
+              <div class="folder-head-txt"><h3>Skino PR 1</h3><span>4 photos</span></div>
             </div>
-          <section class="brand-section" data-brand-folder="pr" hidden aria-label="Skino PR feature">
+          <section class="brand-section" data-brand-folder="pr" hidden aria-label="Skino PR 1">
             <div class="brand-head">
-              <h4 class="brand-title">Skino</h4>
+              <h4 class="brand-title">Skino PR 1</h4>
               <span class="brand-meta">4 photos</span>
             </div>
             <div class="brand-gallery">
-              <button class="g-item bubble-host full" data-folder="pr" data-title="The Skino Pair — Lotion &amp; Shower Gel" data-sub="Skino · PR">
+              <button class="g-item bubble-host full" data-folder="pr" data-title="The Skino Pair — Lotion &amp; Shower Gel" data-sub="Skino PR 1">
                 <img src="assets/img003.jpg" alt="Two hands holding the SkinO Ultimate Glow Vitamin E Body Lotion and the SkinO Tea Tree Soothing Shower Gel together" loading="lazy" />
-                <span class="g-cap"><span>Skino</span><b>The Skino Pair, Held Together</b></span>
+                <span class="g-cap"><span>Skino PR 1</span><b>The Skino Pair, Held Together</b></span>
               </button>
-              <button class="g-item bubble-host full" data-folder="pr" data-title="PR Products — The Skino Package" data-sub="Skino · PR">
+              <button class="g-item bubble-host full" data-folder="pr" data-title="PR Products — The Skino Package" data-sub="Skino PR 1">
                 <img src="assets/img015.jpg" alt="Skino PR products — the Vitamin E body lotion and Tea Tree shower gel bottles lit by colourful fairy lights" loading="lazy" />
-                <span class="g-cap"><span>Skino</span><b>PR Products, The Skino Package</b></span>
+                <span class="g-cap"><span>Skino PR 1</span><b>PR Products, The Skino Package</b></span>
               </button>
-              <button class="g-item bubble-host full" data-folder="pr" data-title="Ultimate Glow Vitamin E Body Lotion" data-sub="Skino · PR">
+              <button class="g-item bubble-host full" data-folder="pr" data-title="Ultimate Glow Vitamin E Body Lotion" data-sub="Skino PR 1">
                 <img src="assets/img016.jpg" alt="A hand holding the SkinO Ultimate Glow Vitamin E Body Lotion bottle on a balcony" loading="lazy" />
-                <span class="g-cap"><span>Skino</span><b>Ultimate Glow Vitamin E Body Lotion</b></span>
+                <span class="g-cap"><span>Skino PR 1</span><b>Ultimate Glow Vitamin E Body Lotion</b></span>
               </button>
-              <button class="g-item bubble-host full" data-folder="pr" data-title="Tea Tree Soothing Shower Gel" data-sub="Skino · PR">
+              <button class="g-item bubble-host full" data-folder="pr" data-title="Tea Tree Soothing Shower Gel" data-sub="Skino PR 1">
                 <img src="assets/img017.jpg" alt="A hand holding the SkinO Tea Tree Soothing Shower Gel bottle on a balcony" loading="lazy" />
-                <span class="g-cap"><span>Skino</span><b>Tea Tree Soothing Shower Gel</b></span>
+                <span class="g-cap"><span>Skino PR 1</span><b>Tea Tree Soothing Shower Gel</b></span>
               </button>
             </div>
           </section>
           </div>
           <div class="subfolder-view" id="skino2View" hidden>
             <div class="folder-head">
-              <button class="folder-back bubble-host" id="skino2Back" type="button">← Back to PR</button>
-              <div class="folder-head-txt"><h3>Skino Part 2</h3><span>5 photos</span></div>
+              <button class="folder-back bubble-host" id="skino2Back" type="button">← Back to Skino</button>
+              <div class="folder-head-txt"><h3>Skino PR 2</h3><span>5 photos</span></div>
             </div>
-          <section class="brand-section" data-brand-folder="pr2" hidden aria-label="Skino Part 2 PR feature">
+          <section class="brand-section" data-brand-folder="pr2" hidden aria-label="Skino PR 2">
             <div class="brand-head">
-              <h4 class="brand-title">Skino Part 2</h4>
+              <h4 class="brand-title">Skino PR 2</h4>
               <span class="brand-meta">5 photos · Deep Ocean &amp; Argan Oil</span>
             </div>
             <div class="brand-gallery">
-              <button class="g-item bubble-host full" data-folder="pr2" data-title="The 2-Week Test — Skincare Review Poster" data-sub="Skino Part 2 · PR">
-                <img src="assets/img013.jpg" alt="Skino Part 2 review poster — the SkinO Deep Ocean Mineral Shower Gel and Argan Oil bottles under the words The 2-Week Test Skincare Review" loading="lazy" />
-                <span class="g-cap"><span>Skino Part 2</span><b>The 2-Week Test, Review Poster</b></span>
+              <button class="g-item bubble-host full" data-folder="pr2" data-title="The 2-Week Test — Skincare Review Poster" data-sub="Skino PR 2">
+                <img src="assets/img013.jpg" alt="Skino PR 2 review poster — the SkinO Deep Ocean Mineral Shower Gel and Argan Oil bottles under the words The 2-Week Test Skincare Review" loading="lazy" />
+                <span class="g-cap"><span>Skino PR 2</span><b>The 2-Week Test, Review Poster</b></span>
               </button>
-              <button class="g-item bubble-host full" data-folder="pr2" data-title="Argan Oil &amp; Deep Ocean — Held Together" data-sub="Skino Part 2 · PR">
+              <button class="g-item bubble-host full" data-folder="pr2" data-title="Argan Oil &amp; Deep Ocean — Held Together" data-sub="Skino PR 2">
                 <img src="assets/img018.jpg" alt="Two hands holding the SkinO Argan Oil bottle and the SkinO Deep Ocean Mineral Shower Gel bottle against a wooden background" loading="lazy" />
-                <span class="g-cap"><span>Skino Part 2</span><b>Argan Oil &amp; Deep Ocean, Held Together</b></span>
+                <span class="g-cap"><span>Skino PR 2</span><b>Argan Oil &amp; Deep Ocean, Held Together</b></span>
               </button>
-              <button class="g-item bubble-host full" data-folder="pr2" data-title="Argan Oil — Enriched with Vitamin E" data-sub="Skino Part 2 · PR">
+              <button class="g-item bubble-host full" data-folder="pr2" data-title="Argan Oil — Enriched with Vitamin E" data-sub="Skino PR 2">
                 <img src="assets/img019.jpg" alt="A hand holding the SkinO Argan Oil bottle against a warm golden background" loading="lazy" />
-                <span class="g-cap"><span>Skino Part 2</span><b>Argan Oil, Enriched with Vitamin E</b></span>
+                <span class="g-cap"><span>Skino PR 2</span><b>Argan Oil, Enriched with Vitamin E</b></span>
               </button>
-              <button class="g-item bubble-host full" data-folder="pr2" data-title="Deep Ocean Shower Gel — The Lather Test" data-sub="Skino Part 2 · PR">
+              <button class="g-item bubble-host full" data-folder="pr2" data-title="Deep Ocean Shower Gel — The Lather Test" data-sub="Skino PR 2">
                 <img src="assets/img020.jpg" alt="Foam-covered gloved hands giving a thumbs up while holding the SkinO Deep Ocean Mineral Shower Gel bottle in a shower" loading="lazy" />
-                <span class="g-cap"><span>Skino Part 2</span><b>Deep Ocean Shower Gel, The Lather Test</b></span>
+                <span class="g-cap"><span>Skino PR 2</span><b>Deep Ocean Shower Gel, The Lather Test</b></span>
               </button>
-              <button class="g-item bubble-host full" data-folder="pr2" data-title="Deep Ocean &amp; Argan Oil — The Pair" data-sub="Skino Part 2 · PR">
+              <button class="g-item bubble-host full" data-folder="pr2" data-title="Deep Ocean &amp; Argan Oil — The Pair" data-sub="Skino PR 2">
                 <img src="assets/img021.jpg" alt="Two hands holding the SkinO Deep Ocean Mineral Shower Gel and the SkinO Argan Oil bottles against a wooden background" loading="lazy" />
-                <span class="g-cap"><span>Skino Part 2</span><b>Deep Ocean &amp; Argan Oil, The Pair</b></span>
+                <span class="g-cap"><span>Skino PR 2</span><b>Deep Ocean &amp; Argan Oil, The Pair</b></span>
               </button>
             </div>
           </section>
@@ -1072,6 +1085,26 @@
                 <span class="g-cap"><span>Lunettes Eyewear</span><b>The Three Cases, Stacked</b></span>
               </button>
             </div>
+          </section>
+          </div>
+          <!-- RayVics — folder ready for its PR photos: add g-item buttons
+               with data-folder="rayvics" inside .brand-gallery below, remove
+               the .folder-empty block, and add its card to #prSubfolders. -->
+          <div class="subfolder-view" id="rayvicsView" hidden>
+            <div class="folder-head">
+              <button class="folder-back bubble-host" id="rayvicsBack" type="button">← Back to PR</button>
+              <div class="folder-head-txt"><h3>RayVics</h3><span>PR feature</span></div>
+            </div>
+          <section class="brand-section" data-brand-folder="rayvics" hidden aria-label="RayVics PR feature">
+            <div class="brand-head">
+              <h4 class="brand-title">RayVics</h4>
+              <span class="brand-meta">Glasses &amp; frames</span>
+            </div>
+            <div class="folder-empty">
+              <p><b>RayVics</b> photos are coming soon.</p>
+              <p class="folder-empty-sub">This folder is ready — the RayVics PR feature will appear here.</p>
+            </div>
+            <div class="brand-gallery"></div>
           </section>
           </div>
         <div class="gallery" id="gallery">
@@ -2400,11 +2433,12 @@
         </div>
         <div class="brands reveal">
           <h3>Brands I have <em>worked with</em></h3>
-          <p>Selected collaborations — each one turned into styled, cinematic content for my audience.</p>
+          <p>Selected collaborations — each one turned into styled, cinematic content for my audience. Tap a brand name to open its PR folder.</p>
           <div class="brand-grid">
-            <span class="brand-name featured bubble-host">Skino</span>
-            <span class="brand-name featured bubble-host">Earth Beauty &amp; You</span>
-            <span class="brand-name featured bubble-host">Lunettes Eyewear</span>
+            <button type="button" class="brand-name featured bubble-host" data-open-pr="skino" aria-label="Open the Skino PR folder with PR 1 and PR 2">Skino</button>
+            <button type="button" class="brand-name featured bubble-host" data-open-pr="eby" aria-label="Open the Earth Beauty and You PR folder">Earth Beauty &amp; You</button>
+            <button type="button" class="brand-name featured bubble-host" data-open-pr="lunettes" aria-label="Open the Lunettes Eyewear PR folder">Lunettes Eyewear</button>
+            <button type="button" class="brand-name featured bubble-host" data-open-pr="rayvics" aria-label="Open the RayVics PR folder">RayVics</button>
           </div>
         </div>
       </div>
@@ -2661,14 +2695,17 @@
         var folderEmptyName = document.getElementById('folderEmptyName');
         items.forEach(function(it){ it.hidden = true; });
 
-        /* Nested folders — inside PR sit brand folders of their own (Skino,
-           Skino Part 2); each folder's photos live inside it, not loose in PR */
+        /* Nested folders — inside PR sit brand folders of their own; the
+           Skino folder holds PR 1 and PR 2 together inside it, and each
+           part's photos live inside that part, not loose in PR */
         var prSubfolders = document.getElementById('prSubfolders');
         var subViews = {
+          skino: document.getElementById('skinoGroupView'),
           pr: document.getElementById('skinoView'),
           pr2: document.getElementById('skino2View'),
           eby: document.getElementById('ebyView'),
-          lunettes: document.getElementById('lunettesView')
+          lunettes: document.getElementById('lunettesView'),
+          rayvics: document.getElementById('rayvicsView')
         };
         function popIn(list){
           if(reduceMotion) return;
@@ -2711,6 +2748,12 @@
           if(prSubfolders) prSubfolders.hidden = false;
           folderView.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'start' });
         }
+        function backToSkino(){
+          hideSubfolders();
+          if(prSubfolders) prSubfolders.hidden = true;
+          if(subViews.skino) subViews.skino.hidden = false;
+          folderView.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'start' });
+        }
         function openFolder(key, name){
           hideSubfolders();
           if(prSubfolders) prSubfolders.hidden = key !== 'pr';
@@ -2723,7 +2766,7 @@
           document.querySelectorAll('.brand-section').forEach(function(s){ s.hidden = true; });
           folderTitle.textContent = name;
           if(key === 'pr'){
-            folderCount.textContent = '4 folders';
+            folderCount.textContent = '3 folders';
             folderEmpty.hidden = true;
           } else {
             folderCount.textContent = shown.length ? shown.length + (shown.length === 1 ? ' photo' : ' photos') : 'No photos yet';
@@ -2745,7 +2788,7 @@
           if(prSubfolders) prSubfolders.hidden = true;
           items.forEach(function(it){
             var f = it.getAttribute('data-folder');
-            if(f === 'pr' || f === 'pr2' || f === 'eby' || f === 'lunettes') it.hidden = true;
+            if(f === 'pr' || f === 'pr2' || f === 'eby' || f === 'lunettes' || f === 'rayvics') it.hidden = true;
           });
           folderView.hidden = true;
           folderGrid.hidden = false;
@@ -2779,13 +2822,17 @@
           });
         });
         var skinoCard = document.getElementById('skinoFolderCard');
-        if(skinoCard) skinoCard.addEventListener('click', function(){ openSubfolder('pr'); });
-        var skino2Card = document.getElementById('skino2FolderCard');
-        if(skino2Card) skino2Card.addEventListener('click', function(){ openSubfolder('pr2'); });
+        if(skinoCard) skinoCard.addEventListener('click', function(){ openSubfolder('skino'); });
+        var skinoPart1Card = document.getElementById('skinoPart1Card');
+        if(skinoPart1Card) skinoPart1Card.addEventListener('click', function(){ openSubfolder('pr'); });
+        var skinoPart2Card = document.getElementById('skinoPart2Card');
+        if(skinoPart2Card) skinoPart2Card.addEventListener('click', function(){ openSubfolder('pr2'); });
+        var skinoGroupBackBtn = document.getElementById('skinoGroupBack');
+        if(skinoGroupBackBtn) skinoGroupBackBtn.addEventListener('click', backToPr);
         var skinoBackBtn = document.getElementById('skinoBack');
-        if(skinoBackBtn) skinoBackBtn.addEventListener('click', backToPr);
+        if(skinoBackBtn) skinoBackBtn.addEventListener('click', backToSkino);
         var skino2BackBtn = document.getElementById('skino2Back');
-        if(skino2BackBtn) skino2BackBtn.addEventListener('click', backToPr);
+        if(skino2BackBtn) skino2BackBtn.addEventListener('click', backToSkino);
         var ebyCard = document.getElementById('ebyFolderCard');
         if(ebyCard) ebyCard.addEventListener('click', function(){ openSubfolder('eby'); });
         var ebyBackBtn = document.getElementById('ebyBack');
@@ -2794,6 +2841,19 @@
         if(lunettesCard) lunettesCard.addEventListener('click', function(){ openSubfolder('lunettes'); });
         var lunettesBackBtn = document.getElementById('lunettesBack');
         if(lunettesBackBtn) lunettesBackBtn.addEventListener('click', backToPr);
+        var rayvicsBackBtn = document.getElementById('rayvicsBack');
+        if(rayvicsBackBtn) rayvicsBackBtn.addEventListener('click', backToPr);
+
+        /* Brands I have worked with — tapping a brand name opens that
+           brand's own PR folder directly (Skino opens its folder holding
+           PR 1 and PR 2 together; RayVics opens its ready folder,
+           photos to be added there) */
+        document.querySelectorAll('[data-open-pr]').forEach(function(el){
+          el.addEventListener('click', function(){
+            openFolder('pr', 'PR');
+            openSubfolder(el.getAttribute('data-open-pr'));
+          });
+        });
 
         /* Gallery frames reveal one by one while scrolling / swiping through */
         if('IntersectionObserver' in window && !reduceMotion){
