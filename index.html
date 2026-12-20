@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
     <meta name="google-site-verification" content="DSEuU4VOM73lsG7DSMiDllCEmDmxLhaWEnrlaEc3fts" />
-<meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23050a1e'/%3E%3Cg fill='none' stroke='%23d9a62e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.6 8 9.8 5.4h4.4L15.4 8'/%3E%3Crect x='3.6' y='8' width='16.8' height='11' rx='2.4'/%3E%3Ccircle cx='12' cy='13.4' r='3.4'/%3E%3Ccircle cx='12' cy='13.4' r='1.4'/%3E%3C/g%3E%3C/svg%3E" />
@@ -30,26 +30,90 @@
     <meta name="twitter:description" content="UGC creator, photographer and men's fashion content creator based in Dhaka, Bangladesh. PR collaborations, brand content and photography portfolio." />
     <meta name="twitter:image" content="https://tahsan-anindo.github.io/assets/img001.jpg" />
     <meta name="twitter:image:alt" content="Tahsan Anindo — UGC creator and photographer in Dhaka" />
-    <!-- Structured data -->
+    <!-- Structured data — Person profile for Google Search / Knowledge Panel -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Tahsan Anindo",
-      "jobTitle": ["Content Creator", "Photographer", "UGC Creator"],
-      "description": "UGC creator, photographer and men's fashion content creator based in Dhaka, Bangladesh, creating brand content, PR collaborations and lifestyle photography.",
-      "url": "https://tahsan-anindo.github.io/",
-      "image": "https://tahsan-anindo.github.io/assets/img001.jpg",
-      "email": "mailto:tahsan.anindo@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Dhaka",
-        "addressCountry": "BD"
-      },
-      "sameAs": [
-        "https://www.instagram.com/tahsan.anindo/"
-      ],
-      "knowsAbout": ["UGC content", "Photography", "Men's fashion", "Brand collaborations", "Lifestyle content"]
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://tahsan-anindo.github.io/#website",
+          "url": "https://tahsan-anindo.github.io/",
+          "name": "Tahsan Anindo",
+          "description": "Official portfolio of Tahsan Anindo — Dhaka-based UGC creator, photographer and men's fashion creator.",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://tahsan-anindo.github.io/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://tahsan-anindo.github.io/#profilepage",
+          "url": "https://tahsan-anindo.github.io/",
+          "name": "Tahsan Anindo — UGC Creator, Photographer & Men's Fashion Creator in Dhaka",
+          "isPartOf": { "@id": "https://tahsan-anindo.github.io/#website" },
+          "mainEntity": { "@id": "https://tahsan-anindo.github.io/#person" },
+          "primaryImageOfPage": { "@id": "https://tahsan-anindo.github.io/#primaryimage" },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "ImageObject",
+          "@id": "https://tahsan-anindo.github.io/#primaryimage",
+          "url": "https://tahsan-anindo.github.io/assets/img001.jpg",
+          "contentUrl": "https://tahsan-anindo.github.io/assets/img001.jpg",
+          "caption": "Tahsan Anindo — UGC creator and photographer in Dhaka"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://tahsan-anindo.github.io/#person",
+          "name": "Tahsan Anindo",
+          "alternateName": ["তাহসান অনিন্দ্য", "tahsan.anindo"],
+          "givenName": "Tahsan",
+          "familyName": "Anindo",
+          "description": "Dhaka-based UGC creator, photographer and men's fashion creator creating brand content, PR collaborations, lifestyle photography and travel content for Bangladeshi and international brands.",
+          "jobTitle": ["UGC Creator", "Photographer", "Men's Fashion Creator", "Content Creator"],
+          "url": "https://tahsan-anindo.github.io/",
+          "mainEntityOfPage": { "@id": "https://tahsan-anindo.github.io/#profilepage" },
+          "image": { "@id": "https://tahsan-anindo.github.io/#primaryimage" },
+          "email": "mailto:tahsan.anindo@gmail.com",
+          "nationality": {
+            "@type": "Country",
+            "name": "Bangladesh"
+          },
+          "homeLocation": {
+            "@type": "Place",
+            "name": "Dhaka, Bangladesh",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Dhaka",
+              "addressRegion": "Dhaka",
+              "addressCountry": "Bangladesh"
+            }
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Dhaka",
+            "addressRegion": "Dhaka",
+            "addressCountry": "Bangladesh"
+          },
+          "knowsAbout": [
+            "Photography",
+            "Men's fashion",
+            "UGC content creation",
+            "Travel content",
+            "Brand collaborations",
+            "Lifestyle content",
+            "Cinematography",
+            "Video editing"
+          ],
+          "knowsLanguage": ["en", "bn"],
+          "sameAs": [
+            "https://www.instagram.com/tahsan.anindo/",
+            "https://www.facebook.com/tahsan.anindo777",
+            "https://www.youtube.com/@tahsananindo",
+            "https://bio.link/tah___san",
+            "https://bd.linkedin.com/in/tahsan-anindo-25723b166"
+          ]
+        }
+      ]
     }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
